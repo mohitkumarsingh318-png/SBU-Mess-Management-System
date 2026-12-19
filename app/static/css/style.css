@@ -675,6 +675,11 @@ main.container {
     transform: none;
 }
 
+.navbar .navbar-nav:last-child > .nav-item.dropdown > .dropdown-menu-end {
+    right: 0;
+    left: auto;
+}
+
 .card {
     border: 1px solid rgba(35, 51, 44, 0.07);
     border-radius: 1.1rem;
