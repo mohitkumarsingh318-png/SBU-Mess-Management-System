@@ -55,6 +55,24 @@ The Mess Management System replaces manual mess operations with a modern web app
    http://127.0.0.1:5000
    ```
 
+## Gmail Email Verification
+
+Student registration requires entering a six-digit code sent to the supplied email address. Codes expire after 10 minutes, and five incorrect attempts require requesting a new code. Configure Gmail SMTP in the private `.env` file before running the app:
+
+```text
+MAIL_SERVER=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USE_TLS=true
+MAIL_USERNAME=your-address@gmail.com
+MAIL_PASSWORD=your-16-character-google-app-password
+MAIL_DEFAULT_SENDER=your-address@gmail.com
+SECRET_KEY=replace-with-a-long-random-secret
+```
+
+For Gmail, enable 2-Step Verification on the Google account and create an App Password. Use that 16-character App Password for `MAIL_PASSWORD`, not your regular Google password. Users can request a new code from the Verify Email page. Set the same environment variables in the deployment service when deploying.
+
+The login page also provides password recovery by verified email. Reset links expire after 30 minutes and can only be used once.
+
 ## Render Deployment
 
 The `.python-version` file pins the Render runtime to Python 3.12.8 for compatibility with the dependencies. Use `pip install -r requirements.txt` as the build command and `gunicorn run:app --bind 0.0.0.0:$PORT` as the start command.

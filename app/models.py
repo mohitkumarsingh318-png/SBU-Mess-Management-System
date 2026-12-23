@@ -37,6 +37,26 @@ class User(UserMixin, db.Model):
     def __repr__(self):
         return f'<User {self.username}>'
 
+
+class EmailVerification(db.Model):
+    __tablename__ = 'email_verifications'
+
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), primary_key=True)
+    email = db.Column(db.String(120), nullable=False)
+    code_hash = db.Column(db.String(64), nullable=False)
+    expires_at = db.Column(db.DateTime, nullable=False)
+    is_verified = db.Column(db.Boolean, nullable=False, default=False)
+    attempt_count = db.Column(db.Integer, nullable=False, default=0)
+
+
+class PasswordReset(db.Model):
+    __tablename__ = 'password_resets'
+
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), primary_key=True)
+    token_hash = db.Column(db.String(64), nullable=False)
+    expires_at = db.Column(db.DateTime, nullable=False)
+
+
 class MealPlan(db.Model):
     __tablename__ = 'meal_plans'
     
